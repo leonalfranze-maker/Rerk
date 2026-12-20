@@ -76,6 +76,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .pin .d{font:500 11px 'IBM Plex Mono',monospace;color:var(--brass)}
 .pin .dd{font:400 11px 'IBM Plex Mono',monospace;color:var(--dim)}
 .pin .dd b{color:var(--jade);font-weight:500}
+.mantra{font-family:'Kanit',sans-serif;font-weight:300;font-size:15px;line-height:1.9;color:var(--ink);margin:8px 0 4px;padding:10px 12px;background:var(--card2);border-radius:8px;text-align:center}
 footer{padding:28px 20px 44px;font-size:11px;color:var(--dim);font-weight:300;line-height:1.75;border-top:1px solid var(--line);margin-top:24px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div class="wrap">
@@ -131,6 +132,7 @@ const BIG=[['ทลิทโท','กลาง','ฤกษ์ของคนเ�
 ['ราชา','ดี','ฤกษ์ชั้นเลิศ — เหมาะงานที่ต้องการเกียรติ การยอมรับ สอบ สมัคร เปิดตัว'],
 ['สมโณ','กลาง','ฤกษ์นักบวช — เหมาะทำบุญ เรียน ปฏิบัติธรรม งานเงียบ']];
 const WD=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const KAMLANG=[6,15,8,17,19,21,10]; // กำลังวัน อา–ส
 const TAK=['บริวาร','อายุ','เดช','ศรี','มูละ','อุตสาหะ','มนตรี','กาลกิณี'];
 const ORD=['อาทิตย์','จันทร์','อังคาร','พุธ','เสาร์','พฤหัสบดี','ราหู','ศุกร์'];
 const NATTAK={'เสาร์':'บริวาร','พฤหัสบดี':'อายุ','ราหู':'เดช','ศุกร์':'ศรี','อาทิตย์':'มูละ','จันทร์':'อุตสาหะ','อังคาร':'มนตรี','พุธ':'กาลกิณี'};
@@ -357,6 +359,10 @@ function render(d){
  dial+
  '<div class="sum">'+sum.map(x=>'<div>'+x+'</div>').join('')+'</div>'+
  '<h2>ฤกษ์ประจำวัน</h2><div class="card"><span class="lab">ฤกษ์ที่ '+th(nk+1)+'</span><div class="big">'+NAK[nk]+' · '+big[0]+'ฤกษ์</div><div class="sm">'+big[2]+'</div></div>'+
+ '<h2>คาถาประจำวัน</h2><div class="card"><span class="lab">คาถามงกุฎพระพุทธเจ้า · อิติปิโสเรือนเตี้ย</span>'+
+ '<div class="mantra">อิติปิโส วิเสเส อิอิเสเส<br>พุทธะนาเม อิอิเมนา พุทธะตังโส<br>อิติปิโส วิเสเส อิอิเสเส<br>ธัมมะนาเม อิอิเมนา ธัมมะตังโส<br>อิติปิโส วิเสเส อิอิเสเส<br>สังฆะนาเม อิอิเมนา สังฆะตังโส</div>'+
+ '<div class="sm">วัน'+wdn+' สวด <b>'+th(KAMLANG[wd])+' จบ</b> ตามกำลังวัน'+(wd===6?' — ตรงวันเกิดเรา สวดให้ครบเป็นพิเศษ':'')+' · ถ้ามีเรื่องตั้งใจอธิษฐาน ให้ภาวนา ๑๘ จบ<br>'+
+ 'หลวงปู่เอี่ยม วัดหนัง ถวายแด่รัชกาลที่ ๕ ไว้คุ้มครองภัยก่อนเสด็จประพาสยุโรป · ความหมาย: อัญเชิญพระคุณอันวิเศษของพระพุทธ พระธรรม พระสงฆ์ มาคุ้มครอง · บทนี้เป็นฉบับที่นิยม แต่ละสำนักมีถ้อยคำต่างกันเล็กน้อย</div></div>'+
  '<h2>ยามทั้ง ๑๖ · แตะเพื่อดู</h2><div class="yl">'+rows+'</div>'+
  '<h2>ดาวจรวันนี้</h2>'+hh+
  '<h2>ชั้นปี</h2>'+tjh+
